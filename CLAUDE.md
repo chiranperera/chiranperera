@@ -29,7 +29,12 @@ leads, and prove commercial seriousness to Sarisara investors and partners.
   adds LinkedIn to verify links/JSON-LD/CV. `NEXT_PUBLIC_SITE_URL` (default
   https://chiranperera.vercel.app) feeds metadataBase, sitemap, robots.
 - **CV PDF:** after content changes, build → `next start` → print /cv to
-  `public/cv/chiran-perera-cv.pdf` (A4, one page) with Playwright.
+  `public/cv/chiran-perera-cv.pdf` (A4, ONE page) with Playwright. Chiran's
+  personal email is inserted into the page only at print time (PDF only —
+  never in site code or web pages). Facts: his 2021 CV (HSBC Web Associate
+  2012–15, Web Production Officer 2015–22; BSc IT SLIIT 2009–12; Diploma ICT
+  IDM 2007) and Coursera (Google UX Design: 5 of 8 courses — never "certified").
+  LinkedIn default: https://www.linkedin.com/in/chiranperera/
 - **Screenshots:** Sarisara images in `public/assets/sarisara/live/` are folds of
   the LIVE public site (logged out) taken 2 Dec 2026; the builder image has partner
   names/prices removed. Never show partner prices, phones, emails or traveller data.

@@ -137,17 +137,32 @@
 .cv-item-head strong{font-size:13.5px;font-weight:700;color:#111114}
 .cv-item-head span{flex:0 0 auto;font-family:var(--font-mono);font-size:10.5px;color:#66666E}
 .cv-item ul{margin:4px 0 0 16px;display:flex;flex-direction:column;gap:3px}
+.cv-edu + .cv-edu{margin-top:4px}
 .cv-two{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
 .cv-skills{list-style:none;display:flex;flex-wrap:wrap;gap:5px 6px}
 .cv-skills li{font-size:11.5px;border:1px solid #D6D6DA;border-radius:var(--r-pill);padding:3px 9px}
 
 @media print{
-  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:9mm 12mm 8mm}
   html,body{background:#fff!important}
   .site-header,.skip-link,.cursor-dot,.cursor-ring,.field,.overlay,.wipe,.no-print,.foot{display:none!important}
   .cv-wrap{padding:0;min-height:0;background:#fff}
   .cv{box-shadow:none;padding:0;max-width:none;border-radius:0}
   .cv a{text-decoration:none}
+  /* keep the printed CV on one A4 page */
+  .cv p,.cv li{font-size:11px;line-height:1.4}
+  .cv section{padding-top:9px}
+  .cv h2{margin-bottom:5px}
+  .cv-head{padding-bottom:12px;margin-bottom:4px}
+  .cv-head h1{font-size:30px}
+  .cv-contact{font-size:11px;line-height:1.5}
+  .cv-item + .cv-item{margin-top:6px}
+  .cv-item-head strong{font-size:12px}
+  .cv-item ul{gap:1px}
+  .cv-edu{display:flex;flex-wrap:wrap;column-gap:8px;align-items:baseline}
+  .cv-edu .cv-item-head{flex:1 1 100%}
+  .cv-edu + .cv-edu{margin-top:3px}
+  .cv-skills li{font-size:10.5px;padding:2px 8px}
 }
 
 /* ---- responsive ---- */

@@ -1,7 +1,7 @@
 "use client";
 /* Portfolio pages: Work, About, Contact, CV. */
 import * as React from "react";
-import { LINKS, NINETY_NINE, SKILLS, TOOLS, EXPERIENCE, WORK } from "@/lib/data";
+import { LINKS, NINETY_NINE, SKILLS, TOOLS, EXPERIENCE, EDUCATION, WORK } from "@/lib/data";
 import { useNav } from "@/components/AppShell";
 import { Footer } from "@/components/chrome/Chrome";
 import { WorkList, ProcessGrid, SkillsGrid, VerifyGrid, verifyLinks } from "@/components/Blocks";
@@ -40,7 +40,7 @@ export function StudioPage() {
           <div className="story">
             <p>Hello — I&apos;m Chiran Perera, a UX/UI designer who also builds what he designs. Since January 2025 I have researched, designed, built and launched Sarisara Lanka, a two-sided travel platform for Sri Lanka, with Claude (Anthropic) as my AI build partner.</p>
             <p>I hold the whole problem in one head: the people, the flow, the interface and the rules behind it. I talk to the people who do the work first, write down why each decision was made, and test the result in a real browser before I call it done.</p>
-            <p>I have designed for clients on 99designs since 2016 — logos and brand identities, social media packs, web pages, WordPress themes and icons — and I am rated {NINETY_NINE.rating} from {NINETY_NINE.reviews} reviews there. Before Sarisara I spent ten years at HSBC (2012–2022).</p>
+            <p>I have designed for clients on 99designs since 2016 — logos and brand identities, social media packs, web pages, WordPress themes and icons — and I am rated {NINETY_NINE.rating} from {NINETY_NINE.reviews} reviews there. Before Sarisara I spent ten years in web production at HSBC — Web Associate (2012–2015), then Web Production Officer (2015–2022), running retail-banking websites, SharePoint builds and video publishing. I hold a BSc (Hons) in Information Technology from SLIIT, and have completed 5 of the 8 courses of the Google UX Design Professional Certificate on Coursera.</p>
             <div className="verify-row">
               <a className="btn btn-accent" href="/cv" onClick={(e) => { e.preventDefault(); go("cv"); }}>Read the CV <span className="arr">→</span></a>
               <a className="btn btn-outline" href="/contact" onClick={(e) => { e.preventDefault(); go("contact"); }}>Contact <span className="arr">→</span></a>
@@ -209,7 +209,7 @@ export function CVPage() {
         <section>
           <h2>Experience</h2>
           {EXPERIENCE.map((x) => (
-            <div className="cv-item" key={x.where}>
+            <div className="cv-item" key={x.what + x.where}>
               <div className="cv-item-head"><strong>{x.what} — {x.where}</strong><span>{x.when}</span></div>
               <p>{x.detail}</p>
             </div>
@@ -229,9 +229,19 @@ export function CVPage() {
             </ul>
           </div>
           <div className="cv-item">
-            <div className="cv-item-head"><strong>VOLT Home Energy — concept project (self-initiated)</strong><span>2026</span></div>
+            <div className="cv-item-head"><strong>VOLT Home Energy — concept project (self-initiated)</strong><span>2025</span></div>
             <p>Brand, design system and website for a home-battery concept, with three working prototypes: a scripted AI sizing assistant, an appliance calculator and a bill-based sizing flow. Live demo: volt-solar-three.vercel.app</p>
           </div>
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          {EDUCATION.map((e) => (
+            <div className="cv-item cv-edu" key={e.what}>
+              <div className="cv-item-head"><strong>{e.what}</strong><span>{e.when}</span></div>
+              <p>{e.courses ? `Completed: ${e.courses.join(" · ")}` : e.where}</p>
+            </div>
+          ))}
         </section>
 
         <section className="cv-two">

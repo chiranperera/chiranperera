@@ -112,7 +112,7 @@ export const LINKS = {
   sarisara: "https://sarisaralanka.com/",
   volt: "https://volt-solar-three.vercel.app/",
   /* Set on Vercel when ready — the site shows these only when they exist. */
-  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/chiranperera/",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
 };
 
@@ -336,9 +336,9 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "volt-home-energy", num: "02", title: "VOLT Home\nEnergy",
-    cats: ["Concept project", "UX/UI", "Web", "AI"], year: "2026", accent: "#E5FF03",
+    cats: ["Concept project", "UX/UI", "Web", "AI"], year: "2025", accent: "#E5FF03",
     summary: "Concept project (self-initiated): a home-battery brand and website with a prototype AI sizing assistant — designed and built from a blank page to explore how a high-trust, technical purchase can feel simple. Not client work.",
-    role: "Concept · Strategy · Design · Build", clientLabel: "Project type", client: "Concept project (self-initiated)", timeline: "2026",
+    role: "Concept · Strategy · Design · Build", clientLabel: "Project type", client: "Concept project (self-initiated)", timeline: "2025",
     demo: true,
     stack: ["HTML", "CSS", "Vanilla JS", "Lucide", "Vercel"],
     liveUrl: "https://volt-solar-three.vercel.app/", liveLabel: "Live demo",
@@ -416,7 +416,7 @@ export const WORK: WorkItem[] = [
     external: { href: LINKS.sarisara, label: "sarisaralanka.com" },
   },
   {
-    slug: "volt-home-energy", num: "02", title: "VOLT Home Energy", kicker: "Concept project (self-initiated)",
+    slug: "volt-home-energy", num: "02", title: "VOLT Home Energy", kicker: "Concept project (self-initiated) · 2025",
     summary: "A home-battery brand with an on-page AI sizing assistant — designed and built from a blank page to show the pattern. Not client work.",
     tags: ["UX/UI", "Brand", "Prototype", "AI assistant"], img: "/assets/volt/project-card-project-page-banner.webp", badge: "Concept project",
     external: { href: LINKS.volt, label: "Live demo" },
@@ -461,5 +461,21 @@ export const TOOLS: [string, string][] = [
 export const EXPERIENCE: { when: string; what: string; where: string; detail: string }[] = [
   { when: "Jan 2025 – present", what: "Founder · UX/UI designer · developer", where: "Sarisara Lanka", detail: "Researched, designed, built and launched a two-sided travel platform for Sri Lanka, plus its brand, editorial journal and social templates. Live since 11 November 2026." },
   { when: "Jun 2016 – present", what: "Freelance brand & web designer", where: "99designs", detail: "Logos and brand identities, social media packs, web pages, WordPress themes and icons for small businesses. 5.0 from 21 reviews; 35 one-to-one projects; 3 contests won, 12 times runner-up; 2 repeat clients." },
-  { when: "2012 – 2022", what: "Banking", where: "HSBC", detail: "Ten years at HSBC, alongside freelance design work from 2016." },
+  { when: "2015 – 2022", what: "Web Production Officer", where: "HSBC", detail: "Primary role on the retail banking (RBWM) team, managing most of its websites; SharePoint website development; consultation for RBWM businesses during the move to the AEM platform; full-time video publishing; stakeholder management." },
+  { when: "2012 – 2015", what: "Web Associate", where: "HSBC", detail: "Web content management across several sub-teams (GBM and RBWM): content management platforms, web standards and guidelines." },
+];
+
+/* From Chiran's own 2021 CV (docs/career/source/Chiran-Perera-Resume-WCM-2021.pdf)
+   and his Coursera account (read 2 Dec 2026): the Google UX Design certificate
+   is 5 of 8 courses — never write "certified". */
+export const EDUCATION: { when: string; what: string; where: string; courses?: string[] }[] = [
+  { when: "2009 – 2012", what: "BSc (Hons) in Information Technology", where: "Sri Lanka Institute of Information Technology (SLIIT)" },
+  { when: "2007", what: "Diploma in ICT — Distinction", where: "IDM Nation's ICT Academy" },
+  { when: "2021 –", what: "Google UX Design Professional Certificate (Coursera) — 5 of 8 courses completed", where: "Google", courses: [
+    "Foundations of UX Design",
+    "Start the UX Design Process: Empathize, Define and Ideate",
+    "Build Wireframes and Low-Fidelity Prototypes",
+    "Conduct UX Research and Test Early Concepts",
+    "Create High-Fidelity Designs and Prototypes in Figma",
+  ] },
 ];
