@@ -1,11 +1,10 @@
 "use client";
-/* Custom cursor (dot + ring) + branded preloader.
-   Both disabled / collapsed under touch and reduced-motion. */
+/* Custom cursor (dot + ring). Disabled under touch and reduced-motion. */
 import * as React from "react";
 
 export function Cursor() {
   React.useEffect(() => {
-    if (matchMedia("(hover: none)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (innerWidth < 700 || navigator.maxTouchPoints > 0 || matchMedia("(hover: none)").matches || matchMedia("(pointer: coarse)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const dot = document.createElement("div"); dot.className = "cursor-dot";
     const ring = document.createElement("div"); ring.className = "cursor-ring";
     document.body.append(dot, ring);
@@ -22,27 +21,4 @@ export function Cursor() {
     return () => { cancelAnimationFrame(id); removeEventListener("mousemove", move); document.removeEventListener("mouseover", over); document.removeEventListener("mouseout", out); dot.remove(); ring.remove(); };
   }, []);
   return null;
-}
-
-export function Preloader() {
-  const [n, setN] = React.useState(0);
-  const [done, setDone] = React.useState(false);
-  const [gone, setGone] = React.useState(false);
-  React.useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setGone(true); return; }
-    let v = 0;
-    const t = setInterval(() => {
-      v = Math.min(100, v + Math.ceil(Math.random() * 9 + 5)); setN(v);
-      if (v >= 100) { clearInterval(t); setTimeout(() => setDone(true), 280); setTimeout(() => setGone(true), 1150); }
-    }, 85);
-    return () => clearInterval(t);
-  }, []);
-  if (gone) return null;
-  return (
-    <div className={`preloader${done ? " done" : ""}`} onClick={() => { setDone(true); setTimeout(() => setGone(true), 800); }}>
-      <div className="pl-name">CHIRAN&nbsp;PERERA<span style={{ color: "var(--accent)" }}>.</span></div>
-      <div className="pl-count">{String(n).padStart(3, "0")} — 100</div>
-      <div className="pl-bar" style={{ width: n + "%" }} />
-    </div>
-  );
 }

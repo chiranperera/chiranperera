@@ -2,7 +2,7 @@
 /* Project breakdown (case study). Lands directly — no middle layer.
    A sticky section filter lets readers jump to / isolate any section. */
 import * as React from "react";
-import { PROJECTS } from "@/lib/data";
+import { PROJECTS, WORK, type Project, type Step, type StepFigure } from "@/lib/data";
 import { useNav } from "@/components/AppShell";
 import { Footer } from "@/components/chrome/Chrome";
 import CropCalibrator from "@/components/CropCalibrator";
@@ -83,11 +83,130 @@ function hexA(hex: string, a: number) {
   return `rgba(${r},${g},${b},${a})`;
 }
 
+/* Pick black or white text for an accent fill, based on its luminance. */
+function inkOn(hex: string) {
+  const h = hex.replace("#", "");
+  const r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+  const lin = (c: number) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  const lum = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  return lum > 0.42 ? "#0A0A0B" : "#FFFFFF";
+}
+
+/* A real screenshot: wide (desktop 16:10), phone (9:16 crop from the top)
+   or board (4:3 design board). Always an <img> with alt text. */
+function Fig({ f, n }: { f: StepFigure; n: string }) {
+  const src = (f.src.match(/url\((['"]?)(.*?)\1\)/) || [])[2] || f.src;
+  return (
+    <figure className={`fig fig-${f.ratio || "wide"}`}>
+      <div className="fig-img">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={f.label} loading="lazy" />
+      </div>
+      <figcaption className="tile-cap"><span className="lbl">{f.label}</span><span className="n">{n}</span></figcaption>
+    </figure>
+  );
+}
+
+function StepsBody({ steps, p }: { steps: Step[]; p: Project }) {
+  return (
+    <>
+      {steps.map((st, si) => {
+        const ix = String(si + 1).padStart(2, "0");
+        const phones = (st.figures || []).filter((f) => f.ratio === "phone");
+        const others = (st.figures || []).filter((f) => f.ratio !== "phone");
+        return (
+          <section className="wrap step" id={"sec-" + st.key} key={st.key}>
+            <Reveal><CaseHead ix={ix}>{st.title.split("\n").map((l, i) => <React.Fragment key={i}>{i > 0 && <br />}{l}</React.Fragment>)}</CaseHead></Reveal>
+            {st.lead && <Reveal><p className="step-lead">{st.lead}</p></Reveal>}
+            {st.body && <Reveal className="step-body">{st.body.map((t, i) => <p key={i}>{t}</p>)}</Reveal>}
+            {st.pains && (
+              <Reveal className="pains step-block">
+                {st.pains.map((pain, i) => (
+                  <div className="pain" key={i}>
+                    <span className="pain-x" aria-hidden="true">✕</span>
+                    <div><div className="pain-problem">{pain.problem}</div><div className="pain-result">{pain.result}</div></div>
+                  </div>
+                ))}
+              </Reveal>
+            )}
+            {st.findings && (
+              <Reveal className="findings step-block">
+                <div className="findings-head" aria-hidden="true"><span>What I heard</span><span>What I designed</span></div>
+                {st.findings.map((f, i) => (
+                  <div className="finding" key={i}>
+                    <p className="heard"><span className="k">Heard</span>{f.heard}</p>
+                    <p className="changed"><span className="k">Designed</span>{f.changed}</p>
+                  </div>
+                ))}
+              </Reveal>
+            )}
+            {st.cards && (
+              <Reveal className={`step-cards step-block${st.cards.length === 2 ? " two" : ""}`}>
+                {st.cards.map((c) => (
+                  <article className="step-card" key={c.title}>
+                    <h3>{c.title}</h3>
+                    <ul>{c.lines.map((l) => <li key={l}>{l}</li>)}</ul>
+                  </article>
+                ))}
+              </Reveal>
+            )}
+            {st.flow && (
+              <Reveal className="step-block">
+                <ol className="flow">{st.flow.map((t, i) => <li key={i}><span className="n">{String(i + 1).padStart(2, "0")}</span><span>{t}</span></li>)}</ol>
+              </Reveal>
+            )}
+            {st.points && <Reveal className="step-block"><ul className="step-points">{st.points.map((t) => <li key={t}>{t}</li>)}</ul></Reveal>}
+            {st.stats && (
+              <Reveal className="step-block">
+                <div className="stat-row">{st.stats.map(([big, u, lbl]) => <div className="s" key={lbl}><div className="big">{big}<em>{u}</em></div><div className="lbl">{lbl}</div></div>)}</div>
+              </Reveal>
+            )}
+            {st.note && <Reveal className="step-note step-block"><span className="k">Honest note</span><p>{st.note}</p></Reveal>}
+            {(others.length > 0 || phones.length > 0) && (
+              <Reveal className={`figs step-block${others.length && phones.length ? " mixed" : ""}${!others.length && phones.length > 1 ? " phones" : ""}${others.length > 1 ? " boards" : ""}`}>
+                {others.map((f, i) => <Fig key={f.label} f={f} n={`${ix}—${i + 1}`} />)}
+                {phones.length > 0 && (
+                  <div className="fig-phones">{phones.map((f, i) => <Fig key={f.label} f={f} n={`${ix}—${others.length + i + 1}`} />)}</div>
+                )}
+              </Reveal>
+            )}
+            {st.key === steps[steps.length - 1].key && p.liveUrl && (
+              <Reveal className="screens-live step-block">
+                <p>Everything above is live. Open the real platform and click through it yourself.</p>
+                <a className="btn btn-accent" href={p.liveUrl} target="_blank" rel="noopener noreferrer">Visit {p.liveLabel || "the live site"} <span className="arr">↗</span></a>
+              </Reveal>
+            )}
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
+/* The next piece of work, in WORK order (Sarisara → VOLT → 99designs). */
+export function NextWork({ from }: { from: number }) {
+  const { go } = useNav();
+  const next = WORK[(from + 1 + WORK.length) % WORK.length];
+  const proj = PROJECTS.find((x) => x.slug === next.slug);
+  const img = proj ? (proj.heroImg || proj.img) : null;
+  const accent = proj ? proj.accent : "#FFFFFF";
+  return (
+    <a className="next" href={"/projects/" + next.slug} onClick={(e) => { e.preventDefault(); go("case:" + next.slug); }} style={{ "--accent": accent } as React.CSSProperties}>
+      <div className="media">
+        {img ? <div className="img" style={{ backgroundImage: img }} /> : <div className="ph" />}
+      </div>
+      <div className="wrap inner">
+        <span className="eyebrow">Next — {next.num} / {String(WORK.length).padStart(2, "0")} · {next.kicker}</span>
+        <h2>{next.title} <span className="arr"><IArrow s={40} /></span></h2>
+      </div>
+    </a>
+  );
+}
+
 export default function CaseStudy({ slug }: { slug: string }) {
   const { go } = useNav();
   const p = PROJECTS.find((x) => x.slug === slug) || PROJECTS[0];
-  const nextP = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
-  const total = String(PROJECTS.length).padStart(2, "0");
+  const wi = WORK.findIndex((w) => w.slug === p.slug);
   const m = p.media;
   const title = p.title.replace("\n", " ");
 
@@ -129,7 +248,8 @@ export default function CaseStudy({ slug }: { slug: string }) {
   }, []);
 
   const hasScreens = !!(m?.devicePair || p.liveUrl);
-  const tabs: { key: string; label: string }[] = [
+  const steps = p.steps;
+  const tabs: { key: string; label: string }[] = steps ? [{ key: "all", label: "All" }, ...steps.map((st) => ({ key: st.key, label: st.tab }))] : [
     { key: "all", label: "All" },
     { key: "why", label: "Overview" },
     { key: "research", label: "Research" },
@@ -147,15 +267,19 @@ export default function CaseStudy({ slug }: { slug: string }) {
   };
 
   return (
-    <div className={`case${active !== "all" ? " case-filtered" : ""}`} style={{ "--accent": p.accent, "--accent-soft": hexA(p.accent, .12), "--accent-line": hexA(p.accent, .45) } as React.CSSProperties}>
+    <div className={`case${active !== "all" ? " case-filtered" : ""}`} style={{ "--accent": p.accent, "--accent-ink": inkOn(p.accent), "--accent-soft": hexA(p.accent, .12), "--accent-line": hexA(p.accent, .45) } as React.CSSProperties}>
       {/* HERO */}
       <header className="case-hero">
         <div className="media">
-          {(p.heroImg || p.img) ? <div className="img" style={{ backgroundImage: p.heroImg || p.img! }} /> : <div className="ph" />}
+          {(p.heroImg || p.img)
+            ? <div className={`img${p.heroImgMobile ? " desktop" : ""}`} style={{ backgroundImage: p.heroImg || p.img! }} />
+            : <div className="ph" />}
+          {p.heroImgMobile && <div className="img mobile" style={{ backgroundImage: p.heroImgMobile }} />}
           <div className="scrim" />
         </div>
         <div className="wrap inner">
           <span className="eyebrow"><span className="dot">●</span> {p.cats.join(" · ")} — {p.year}</span>
+          {p.demo && <span className="demo-badge">Concept project (self-initiated) — not client work</span>}
           <h1>{title}</h1>
           <p className="lead">{p.summary}</p>
           <div className="meta-bar">
@@ -164,7 +288,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
             <div className="m"><div className="k">Timeline</div><div className="v">{p.timeline}</div></div>
             <div className="m"><div className="k">Live</div><div className="v accent">
               {p.liveUrl
-                ? <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">{p.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗</a>
+                ? <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">{p.liveLabel || p.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗</a>
                 : p.status || "—"}
             </div></div>
           </div>
@@ -181,6 +305,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
         </div>
       </div>
 
+      {steps ? <StepsBody steps={steps} p={p} /> : (<>
       {/* OVERVIEW — the premise + the business pain points */}
       {show("why") && (
         <>
@@ -208,7 +333,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
             )}
           </section>
           <section className="wrap">
-            <Reveal><p className="pull">A portfolio piece is only as good as the <em>thinking</em> it shows — so every project here starts with the problem, then the solution.</p></Reveal>
+            <Reveal><p className="pull">A concept is only as good as the <em>thinking</em> it shows — so this one starts with the problem, then the solution.</p></Reveal>
           </section>
         </>
       )}
@@ -352,19 +477,15 @@ export default function CaseStudy({ slug }: { slug: string }) {
             <ul className="pitch-points">{p.pitch.points.map((pt, i) => <li key={i}>{pt}</li>)}</ul>
           </Reveal>
           <Reveal>
-            <a className="btn btn-accent pitch-cta" href="mailto:hello@chiranperera.com">Build this for your brand <span className="arr">→</span></a>
+            <a className="btn btn-accent pitch-cta" href="/contact">Get in touch <span className="arr">→</span></a>
           </Reveal>
         </section>
       )}
 
-      {/* NEXT PROJECT */}
-      <div className="next" onClick={() => go("case:" + nextP.slug)} style={{ "--accent": nextP.accent } as React.CSSProperties}>
-        <div className="media"><div className="ph" /></div>
-        <div className="wrap inner">
-          <span className="eyebrow">Next project — {nextP.num} / {total}</span>
-          <h2>{nextP.title.replace("\n", " ")} <span className="arr"><IArrow s={40} /></span></h2>
-        </div>
-      </div>
+      </>)}
+
+      {/* NEXT PIECE OF WORK */}
+      <NextWork from={wi} />
 
       <Footer />
       <CropCalibrator />

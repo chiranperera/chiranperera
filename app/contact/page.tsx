@@ -3,7 +3,7 @@ import { ContactPage } from "@/components/pages/Pages";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Let's build something unforgettable. Available Q3 2026 — get in touch to start a project.",
+  description: "Contact Chiran Perera about UX/UI design, design systems or design evaluation work — remote, from Sri Lanka.",
 };
 
 export default function Page() {

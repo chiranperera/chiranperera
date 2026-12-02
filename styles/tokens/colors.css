@@ -18,7 +18,7 @@
   --ink:   #FFFFFF; /* headings, key copy */
   --ink-2: #C9C9CF; /* strong secondary */
   --ink-3: #8A8A93; /* muted body, captions */
-  --ink-4: #5A5A62; /* faint meta, disabled */
+  --ink-4: #7C7C86; /* faint meta, captions — AA on --bg */
   --ink-5: #34343A; /* hairline-on-dark text */
 
   /* ---- Lines & borders ---- */

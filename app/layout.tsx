@@ -1,39 +1,42 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
+import { SITE_URL } from "@/lib/site";
+import { LINKS } from "@/lib/data";
+
+const TITLE = "Chiran Perera — UX/UI designer & product builder";
+const DESC = "UX/UI designer who researches, designs and builds. Spotlight: Sarisara Lanka, a live travel platform for Sri Lanka designed and built end to end. Client designer on 99designs since 2016, rated 5.0 from 21 reviews.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://chiranperera.com"),
-  title: {
-    default: "Chiran Perera — Studio",
-    template: "%s — Chiran Perera",
-  },
-  description:
-    "Chiran Perera is a designer, developer and brand & AI studio in Colombo. I design, build and brand cinematic, AI-native websites — engineered to be the source ChatGPT, Claude and Perplexity cite.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: "%s — Chiran Perera" },
+  description: DESC,
   keywords: [
-    "Chiran Perera", "web design", "web development", "brand identity",
-    "AI search optimization", "Colombo", "Sri Lanka", "studio portfolio",
+    "Chiran Perera", "UX designer", "UI designer", "UX/UI", "product designer", "design systems",
+    "UX research", "Sarisara Lanka", "99designs", "Sri Lanka",
   ],
   authors: [{ name: "Chiran Perera" }],
-  openGraph: {
-    type: "website",
-    title: "Chiran Perera — Studio",
-    description:
-      "I design, build and brand cinematic, AI-native websites — engineered to be cited by ChatGPT, Claude and Perplexity.",
-    siteName: "Chiran Perera",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Chiran Perera — Studio",
-    description:
-      "I design, build and brand cinematic, AI-native websites — engineered to be cited by AI.",
-  },
+  creator: "Chiran Perera",
+  openGraph: { type: "website", title: TITLE, description: DESC, siteName: "Chiran Perera", locale: "en_GB" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC },
 };
 
 export const viewport: Viewport = {
   themeColor: "#0A0A0B",
   width: "device-width",
   initialScale: 1,
+};
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Chiran Perera",
+  url: SITE_URL,
+  jobTitle: "UX/UI Designer",
+  worksFor: { "@type": "Organization", name: "Sarisara Lanka", url: LINKS.sarisara },
+  address: { "@type": "PostalAddress", addressCountry: "LK" },
+  knowsAbout: ["UX research", "UX/UI design", "Design systems", "Prototyping", "Accessibility", "Design evaluation", "AI-assisted product development"],
+  sameAs: [LINKS.ninetyNine, LINKS.behance, LINKS.github, ...(LINKS.linkedin ? [LINKS.linkedin] : [])],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -49,6 +52,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
         />
       </head>
       <body>

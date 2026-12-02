@@ -18,6 +18,14 @@ img{display:block;max-width:100%}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 .wrap{max-width:var(--wrap-max);margin:0 auto;padding:0 var(--wrap-pad)}
 
+/* keyboard access */
+.skip-link{position:fixed;left:12px;top:12px;z-index:500;transform:translateY(-160%);background:var(--ink);color:var(--bg);
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-radius:var(--r-xs);transition:transform .2s var(--ease-out)}
+.skip-link:focus{transform:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
 /* ---- faint technical field, fixed behind everything ---- */
 .field{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--bg)}
 .field::before{content:'';position:absolute;inset:0;
@@ -128,7 +136,8 @@ img{display:block;max-width:100%}
 .overlay-links a:hover .idx{color:var(--accent)}
 .overlay-side{display:flex;flex-direction:column;justify-content:flex-end;gap:28px}
 .overlay-side .blk h6{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);margin-bottom:8px}
-.overlay-side .blk a,.overlay-side .blk p{font-size:16px;color:var(--ink-2)}
+.overlay-side .blk a,.overlay-side .blk p{display:block;font-size:16px;color:var(--ink-2)}
+.overlay-side .blk a + a{margin-top:6px}
 .overlay-socials{display:flex;gap:18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 
 /* ---- custom cursor ---- */
@@ -136,7 +145,7 @@ img{display:block;max-width:100%}
 .cursor-dot{width:6px;height:6px;background:#fff;transform:translate(-50%,-50%)}
 .cursor-ring{width:32px;height:32px;border:1px solid rgba(255,255,255,.7);transform:translate(-50%,-50%);transition:width .25s var(--ease-out),height .25s var(--ease-out),background .25s,border-color .25s}
 .cursor-ring.hot{width:52px;height:52px;background:rgba(255,255,255,.1);border-color:#fff}
-@media (hover:none){.cursor-dot,.cursor-ring{display:none!important}}
+@media (hover:none),(pointer:coarse),(max-width:699px){.cursor-dot,.cursor-ring{display:none!important}}
 
 /* ---- preloader ---- */
 .preloader{position:fixed;inset:0;z-index:400;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:transform .8s var(--ease-in-out);cursor:pointer}
