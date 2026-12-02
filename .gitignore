@@ -38,3 +38,8 @@ next-env.d.ts
 
 # project source screenshots (optimised copies live in public/assets/)
 /markdowns/*/*.png
+
+# private intake material (investor-only answers, staging screenshots incl.
+# "do not publish" pages) — never in the public repo
+/markdowns/SarisaraLanka/PORTFOLIO-CONTENT-ANSWERS.md
+/markdowns/SarisaraLanka/intake-assets/

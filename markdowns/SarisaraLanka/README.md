@@ -152,8 +152,9 @@ In the body, change "discover and book it" to **"discover and quote it"**.
 | # | File | Size | What it shows |
 |---|---|---|---|
 | 1 | `project-card.png` | 1600 × 2000 | The new Sarisara homepage on a phone, centred on a violet glow |
-| 2 | `hero-banner.png` | 3000 × 1500 | Desktop + phone homepage on the right; bottom-left kept clean for the title |
-| 3 | `full-desktop.png` | 3024 × 1701 | New homepage, above the fold, no browser chrome |
+| 2 | `hero-banner.png` | 3000 × 1500 | Desktop homepage WITHOUT its headline and buttons (so it never overlaps the portfolio title) + phone homepage WITH its text |
+| 3 | `full-desktop.png` | 3024 × 1701 | New homepage, above the fold, WITH its headline and buttons — use in the Selected screens section |
+| 3b | `full-desktop-notext.png` | 3024 × 1701 | Same homepage WITHOUT headline and buttons — use only where portfolio text sits on top |
 | 4 | `full-mobile.png` | 1170 × 2532 | New homepage on a phone, above the fold |
 | 5 | `design-brand.png` | 2400 × 1800 | Design System board: logo, palette, type, buttons, section card, icons |
 | 6 | `design-home.png` | 2400 × 1800 | New homepage |

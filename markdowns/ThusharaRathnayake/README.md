@@ -6,9 +6,10 @@ Thushara's website and its live pages on 25 Oct 2026. **Do not add claims that a
 Images in this folder use fixed filenames (listed in §3). Copy them to `public/assets/thushara/`
 and convert to `.webp`, the same way the Sarisara images were done.
 
-**Hero rule (Chiran, 25 Oct 2026):** every image that sits behind portfolio text — `hero-banner`,
-`project-card`, `full-desktop`, `full-mobile` — was taken with the website's own headline, text and
-buttons hidden, so they never overlap the portfolio wording.
+**Hero rule (Chiran, 25 Oct 2026):** where portfolio text sits on top of a picture, the website's own
+desktop headline and buttons are hidden. In `hero-banner` the desktop screen has no headline but the
+phone screen keeps its text. The Selected screens section uses `full-desktop.png` and `full-mobile.png`,
+which show the pages complete WITH their text. `full-desktop-notext.png` is the version without text.
 
 ---
 
@@ -149,9 +150,10 @@ Do **not** claim automated tests — this project has none.
 | File | Size | What it shows |
 |---|---|---|
 | `project-card.png` | 1600 × 2000 | Thushara with his awards, centred (no website text) |
-| `hero-banner.png` | 3000 × 1500 | Desktop + phone homepage on navy, website headline and buttons hidden |
-| `full-desktop.png` | 3024 × 1701 | Homepage, above the fold, headline and buttons hidden |
-| `full-mobile.png` | 1170 × 2532 | Homepage on a phone, headline and buttons hidden |
+| `hero-banner.png` | 3000 × 1500 | Desktop homepage WITHOUT headline and buttons + phone homepage WITH its text, on navy |
+| `full-desktop.png` | 3024 × 1701 | Homepage, above the fold, WITH headline and buttons — for Selected screens |
+| `full-desktop-notext.png` | 3024 × 1701 | Same homepage WITHOUT headline and buttons — only where portfolio text sits on top |
+| `full-mobile.png` | 1170 × 2532 | Homepage on a phone, WITH its text — for Selected screens |
 | `design-brand.png` | 2400 × 1800 | Brand board: logo, 5 colours, voice, buttons, 3 typefaces |
 | `design-home.png` | 2400 × 1800 | Homepage section "16 years of the same straight answer" |
 | `design-service.png` | 2400 × 1800 | Motor Insurance service page |

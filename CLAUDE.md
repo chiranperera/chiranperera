@@ -5,13 +5,37 @@
 > detailed message — `git log` is the source of truth).
 
 ## What this is
-Chiran Perera's **studio portfolio** — dark, editorial, AI-native. A fullscreen
-project slideshow (behind-text portrait hero) → long-form, conversion-focused
-case studies. Built so business owners hire Chiran for **AI-automation + design**.
+Chiran Perera's **founder-designer portfolio** — dark, editorial, AI-native. The
+home is a Sarisara-led scroll narrative, not a project carousel. It exists to do
+two jobs at once (50/50): prove design maturity to hiring managers and design
+leads, and prove commercial seriousness to Sarisara investors and partners.
 
 - **Stack:** Next.js 14 (App Router) + TypeScript, plain CSS design-system (NO
-  Tailwind, NO Framer Motion — CSS transitions). Static export, Vercel-ready.
+  Tailwind, NO Framer Motion — CSS transitions). Vercel-ready.
 - **Repo:** github.com/chiranperera/chiranperera (push to `main`).
+- **Current roster (2 Dec 2026 — micro1/Mercor UX/UI focus):** exactly three
+  pieces, in `WORK` (lib/data.ts): `sarisara-lanka` (spotlight PROCESS case
+  study — `steps[]`), `volt-home-energy` (labelled "Concept project
+  (self-initiated)", scripted prototype — never claim real AI), `99designs`
+  (one combined record page, `NINETY_NINE`, components/ProfileCase.tsx; quotes
+  verbatim from the public profile; no private client builds). Thushara, Villa
+  Kaloya, Lumen, Hiruka, North Point are removed everywhere; assets archived.
+- **Pages:** Home (hero → work → how I work/skills → verify me), /projects,
+  /projects/[slug], /studio (About), /cv (print page + public/cv/chiran-perera-cv.pdf),
+  /contact. /services redirects to /studio.
+- **Contact:** Web3Forms from the browser when `NEXT_PUBLIC_WEB3FORMS_KEY` is set;
+  mailto when `NEXT_PUBLIC_CONTACT_EMAIL` is set; otherwise a "Message me on
+  99designs" panel (chiranperera.com email does NOT work). `NEXT_PUBLIC_LINKEDIN_URL`
+  adds LinkedIn to verify links/JSON-LD/CV. `NEXT_PUBLIC_SITE_URL` (default
+  https://chiranperera.vercel.app) feeds metadataBase, sitemap, robots.
+- **CV PDF:** after content changes, build → `next start` → print /cv to
+  `public/cv/chiran-perera-cv.pdf` (A4, one page) with Playwright.
+- **Screenshots:** Sarisara images in `public/assets/sarisara/live/` are folds of
+  the LIVE public site (logged out) taken 2 Dec 2026; the builder image has partner
+  names/prices removed. Never show partner prices, phones, emails or traveller data.
+- **Content intake:** `markdowns/SarisaraLanka/PORTFOLIO-CONTENT-BRIEF.md` is the
+  master intake form for the full Sarisara case rebuild. Fill it before adding
+  new claims, numbers or screens.
 - **Live demo referenced by VOLT project:** https://volt-solar-three.vercel.app/
 - **Vercel:** NOT yet connected by the user (they deploy via dashboard import).
 
@@ -30,16 +54,19 @@ case studies. Built so business owners hire Chiran for **AI-automation + design*
 
 ## Architecture
 ```
-app/            layout (fonts + metadata + AppShell), page (home slideshow),
-                work/[slug] (case study, SSG), work, studio, services, contact,
-                journal, sitemap.ts, robots.ts, globals.css
-components/     AppShell (nav context + preloader/cursor/field/overlay/wipe),
-                Slideshow, CaseStudy, Home, icons, chrome/Chrome (Header, Overlay,
-                Footer, Field), chrome/Effects, pages/Pages
+app/            layout (fonts + metadata + JSON-LD + AppShell), page (home),
+                projects/[slug] (case study, SSG), projects, studio (About),
+                services, contact, not-found, icon.svg, opengraph-image.tsx,
+                sitemap.ts, robots.ts, globals.css
+components/     AppShell (nav context + cursor/field/overlay/wipe + skip link),
+                Home (Sarisara-led scroll narrative), CaseStudy, CropCalibrator,
+                icons, chrome/Chrome (Header, Overlay, Footer, Field),
+                chrome/Effects (cursor only — preloader removed),
+                pages/Pages (Work, About, Services, Contact)
 lib/data.ts     ALL project content + the Project type (the heart of the site)
 styles/         tokens/* (colors, typography, spacing, effects) + site.css
-                (chrome/slideshow/hero) + sections.css (case study)
-public/assets/  portrait, cutout, hero-poster; volt/* (VOLT screenshots)
+                (chrome/home hero) + sections.css (case study) + home.css
+public/assets/  portrait/cutout (webp); sarisara/*; volt/* (webp)
 chiran-perera-design-system/   the original Claude Design handoff (reference)
 ```
 
@@ -47,15 +74,23 @@ chiran-perera-design-system/   the original Claude Design handoff (reference)
 - **Monochrome → now FULL COLOUR imagery.** The user requested all project
   images be colour (grayscale removed everywhere). UI/type stays monochrome
   (near-black `--bg #0A0A0B`, white→grey ink scale) with ONE per-project accent.
-- **Hero background is jet black `#000`** (not the grey radial).
+- **Home hero is Sarisara-led:** jet-black canvas, violet aura, a device
+  composition (desktop browser + phone), and a founder chip. `--accent` on home
+  is Sarisara violet `#7700FF`.
 - **Fonts:** Stolzl (Adobe Typekit kit `uqp8dyo`, domain-locked — add prod/Vercel
   domains in Adobe Fonts or it falls back to system-ui) + Space Mono (Google).
   Linked via `<link>` in app/layout.tsx `<head>`.
-- **Accessibility:** mono sub-labels use `--ink-2` bold (not the faint `--ink-4`)
-  for contrast. Hero eyebrow is white.
+- **Accessibility:** mono sub-labels use `--ink-2`/`--ink-3`; `--ink-4` was
+  lightened to `#7C7C86` for AA. Skip link, focus-visible rings, keyboard-operable
+  cards and Escape-to-close menu are in place.
 - `--wrap-pad` is the single responsive gutter: `clamp(24px, 5vw, 48px)`.
 
 ## Case-study structure (CaseStudy.tsx) — the conversion engine
+> The Sarisara case is being rebuilt to the founder-architect arc in
+> `markdowns/SarisaraLanka/PORTFOLIO-CONTENT-BRIEF.md`: context → problem →
+> research → architecture → experience → design system → AI → build → proof →
+> reflections → screens. The current template below is the interim version.
+
 Section order (numbered 01–07), **pain-point → solution framing**:
 1. **Overview** — premise + business **pain points** (a "What wasn't working"
    grid, reverse-engineered from the AI we built).
@@ -84,24 +119,26 @@ tabular; one accent; no emoji.
   right) — never overlaid. Gaps 26px. Placeholders show a labelled tag.
 - **Device pair** (`media.devicePair`): desktop (16:9) + mobile (9:16) side by
   side at matched heights, one caption; stacks on mobile.
+- **Case hero** (`heroImg`): full-bleed desktop banner. Optional `heroImgMobile`
+  supplies a portrait crop used below 560px, so site nav/UI text in a wide
+  screenshot never sits behind the case title on phones (Sarisara uses a crop of
+  `full-desktop-notext.png` → `public/assets/sarisara/hero-mobile.webp`).
 - `Tile` props: `img` (CSS url), `pos` (background-position), `capPad` (caption
   side inset, e.g. concierge `8.6%`), `portrait`.
 
 ## Data model (lib/data.ts `Project`)
 `slug, num, title (\n for 2 lines), cats[], year, accent (hex), summary, role,
-client, clientLabel?, timeline, stack[], liveUrl?, status?, img (card), cardPos?,
-heroImg? (banner), overview[], pains?[{problem,result}], research, researchOurs?,
-ai, aiHeadline?, features?[] (eyebrow,title,body,points[],media? — omit media for a
-centred text-only row), pitch?, stats[], buildNote?, designNote?,
+client, clientLabel?, timeline, stack[], liveUrl?, status?, demo?, img (card),
+cardPos?, heroImg? (banner), heroImgMobile? (portrait crop), overview[], pains?[{problem,result}], research,
+researchOurs?, ai, aiHeadline?, features?[] (eyebrow,title,body,points[],media? —
+omit media for a centred text-only row), pitch?, stats[], buildNote?, designNote?,
 media?{identity,type,homeDesktop,homeMobile,components,design[],devicePair,gallery[]}`.
-Projects: sarisara-lanka (lead, real images), thushara-rathnayake (real images),
-volt-home-energy (real images), villa-kaloya, lumen-skincare, hiruka-wellness,
-north-point (older samples).
+Projects: sarisara-lanka (flagship, 01), volt-home-energy (concept demo, 02).
 
 ## ✅ IMAGE WINDOWING SYSTEM (done for VOLT — standard going forward)
-Per project the user supplies **one full-desktop PNG + one full-mobile PNG**
-(`public/assets/volt/full-desktop.png`, `full-mobile.png`) + **individual images
-only for interactive/overlay states** (e.g. `feature-concierge.jpg`, the open
+Per project the user supplies **one full-desktop image + one full-mobile image**
+(`public/assets/volt/full-desktop.webp`, `full-mobile.webp`) + **individual images
+only for interactive/overlay states** (e.g. `feature-concierge.webp`, the open
 chat — NOT in the static page screenshot, so it can't be cropped).
 
 **How it works (implemented):**
@@ -133,8 +170,10 @@ crops by **pixel-sampling a canvas** (`drawImage` the band → read section colo
 or via `preview_eval` computed `background-position`, never screenshots.
 
 ## Known TODOs / state
-- Contact form is client-only (confirmation message) — wire to Resend/Formspree
-  before launch.
-- Other 5 projects use placeholder/invented content + images (only VOLT is real).
+- Sarisara case depth (research, architecture, flows, design system, proof) is
+  blocked on `markdowns/SarisaraLanka/PORTFOLIO-CONTENT-BRIEF.md` being filled.
 - Adobe Fonts domain must be authorised for Stolzl to render on the live domain.
-- `hero.jpg` (1.7 MB) and the full PNGs (~6 MB) are heavy — optimise before launch.
+- Remaining heavy assets: archived Thushara/VOLT source PNG/JPGs and the 1.7 MB
+  `public/assets/volt/hero.jpg` are unused (not loaded); referenced images are now
+  WebP. Optimise/remove archive files before a final deploy if repo size matters.
+- No analytics yet; add Plausible or Vercel Analytics before launch.
